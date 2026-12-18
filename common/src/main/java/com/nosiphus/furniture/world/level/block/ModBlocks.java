@@ -983,6 +983,52 @@ public class ModBlocks {
     public static final Supplier<Block> DEEPSLATE_TAP = register("deepslate_tap",
             () -> new TapBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE)));
 
+    // Outdoor Tables
+    public static final Supplier<Block> OAK_OUTDOOR_TABLE = register("oak_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
+    public static final Supplier<Block> SPRUCE_OUTDOOR_TABLE = register("spruce_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS)));
+    public static final Supplier<Block> BIRCH_OUTDOOR_TABLE = register("birch_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_PLANKS)));
+    public static final Supplier<Block> JUNGLE_OUTDOOR_TABLE = register("jungle_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.JUNGLE_PLANKS)));
+    public static final Supplier<Block> ACACIA_OUTDOOR_TABLE = register("acacia_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_PLANKS)));
+    public static final Supplier<Block> DARK_OAK_OUTDOOR_TABLE = register("dark_oak_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.DARK_OAK_PLANKS)));
+    public static final Supplier<Block> MANGROVE_OUTDOOR_TABLE = register("mangrove_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS)));
+    public static final Supplier<Block> CHERRY_OUTDOOR_TABLE = register("cherry_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.CHERRY_PLANKS)));
+    public static final Supplier<Block> CRIMSON_OUTDOOR_TABLE = register("crimson_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS)));
+    public static final Supplier<Block> WARPED_OUTDOOR_TABLE = register("warped_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS)));
+    public static final Supplier<Block> BAMBOO_OUTDOOR_TABLE = register("bamboo_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.BAMBOO_PLANKS)));
+    public static final Supplier<Block> STRIPPED_OAK_OUTDOOR_TABLE = register("stripped_oak_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
+    public static final Supplier<Block> STRIPPED_SPRUCE_OUTDOOR_TABLE = register("stripped_spruce_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS)));
+    public static final Supplier<Block> STRIPPED_BIRCH_OUTDOOR_TABLE = register("stripped_birch_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_PLANKS)));
+    public static final Supplier<Block> STRIPPED_JUNGLE_OUTDOOR_TABLE = register("stripped_jungle_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.JUNGLE_PLANKS)));
+    public static final Supplier<Block> STRIPPED_ACACIA_OUTDOOR_TABLE = register("stripped_acacia_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_PLANKS)));
+    public static final Supplier<Block> STRIPPED_DARK_OAK_OUTDOOR_TABLE = register("stripped_dark_oak_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.DARK_OAK_PLANKS)));
+    public static final Supplier<Block> STRIPPED_MANGROVE_OUTDOOR_TABLE = register("stripped_mangrove_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS)));
+    public static final Supplier<Block> STRIPPED_CHERRY_OUTDOOR_TABLE = register("stripped_cherry_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.CHERRY_PLANKS)));
+    public static final Supplier<Block> STRIPPED_CRIMSON_OUTDOOR_TABLE = register("stripped_crimson_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS)));
+    public static final Supplier<Block> STRIPPED_WARPED_OUTDOOR_TABLE = register("stripped_warped_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS)));
+    public static final Supplier<Block> STRIPPED_BAMBOO_OUTDOOR_TABLE = register("stripped_bamboo_outdoor_table",
+            () -> new OutdoorTableBlock(BlockBehaviour.Properties.copy(Blocks.BAMBOO_PLANKS)));
+
     // Water Tanks
     public static final Supplier<Block> OAK_WATER_TANK = register("oak_water_tank",
             () -> new WaterTankBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON).noOcclusion()));
@@ -997,7 +1043,7 @@ public class ModBlocks {
     public static final Supplier<Block> DARK_OAK_WATER_TANK = register("dark_oak_water_tank",
             () -> new WaterTankBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON).noOcclusion()));
     public static final Supplier<Block> MANGROVE_WATER_TANK = register("mangrove_water_tank",
-            () -> new WaterTankBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS).noOcclusion()));
+            () -> new WaterTankBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON).noOcclusion()));
     public static final Supplier<Block> CHERRY_WATER_TANK = register("cherry_water_tank",
             () -> new WaterTankBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON).noOcclusion()));
     public static final Supplier<Block> CRIMSON_WATER_TANK = register("crimson_water_tank",

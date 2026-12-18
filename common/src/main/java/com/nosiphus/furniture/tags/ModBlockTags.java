@@ -32,6 +32,7 @@ public class ModBlockTags {
     public static final TagKey<Block> MODERN_SOFAS = tag("modern_sofas");
     public static final TagKey<Block> MODERN_STAIRS = tag("modern_stairs");
     public static final TagKey<Block> MODERN_TABLES = tag("modern_tables");
+    public static final TagKey<Block> OUTDOOR_TABLES = tag("outdoor_tables");
     public static final TagKey<Block> STONE_BEDSIDE_CABINETS = tag("stone_bedside_cabinets");
     public static final TagKey<Block> STONE_CABINETS = tag("stone_cabinets");
     public static final TagKey<Block> STONE_CHAIRS = tag("stone_chairs");
