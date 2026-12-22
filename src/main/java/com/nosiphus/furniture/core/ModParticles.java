@@ -1,15 +1,14 @@
 package com.nosiphus.furniture.core;
 
 import com.nosiphus.furniture.Reference;
-import net.minecraft.particles.BasicParticleType;
-import net.minecraft.particles.ParticleType;
-import net.minecraftforge.fml.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.minecraft.core.Registry;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ModParticles
 {
-    public static final DeferredRegister<ParticleType<?>> REGISTER = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Reference.MOD_ID);
+    public static final SimpleParticleType SHOWER_PARTICLE = Registry.register(BuiltInRegistries.PARTICLE_TYPE, Reference.id("shower_particle"), FabricParticleTypes.simple(true));
 
-    public static final RegistryObject<BasicParticleType> SHOWER_PARTICLE = REGISTER.register("shower_particle", () -> new BasicParticleType(true));
+    public static void init() {}
 }

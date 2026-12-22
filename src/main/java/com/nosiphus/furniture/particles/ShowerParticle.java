@@ -1,71 +1,54 @@
 package com.nosiphus.furniture.particles;
 
-import net.minecraft.client.particle.*;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.particles.BasicParticleType;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
-import javax.annotation.Nullable;
-
-@OnlyIn(Dist.CLIENT)
-public class ShowerParticle extends SpriteTexturedParticle
+public class ShowerParticle extends SingleQuadParticle
 {
-
-    protected ShowerParticle(ClientWorld world, double x, double y, double z, double motionX, double motionY, double motionZ) {
-        super(world, x, y, z, motionX, motionY, motionZ);
-
-        float f = this.rand.nextFloat() * 1.0f;
-        this.particleRed = f;
-        this.particleGreen = f;
-        this.particleBlue = f;
-
-        this.setSize(0.02f, 0.02f);
-        this.particleScale *= this.rand.nextFloat() * 1.1f;
-        this.motionX *= 0.02f;
-        this.motionY *= -1.0f;
-        this.motionZ *= 0.02f;
-        this.maxAge = (int)(20.0D / (Math.random() * 1.0D));
-
+    protected ShowerParticle(ClientLevel level, double x, double y, double z, double motionX, double motionY, double motionZ, SpriteSet sprites, RandomSource random)
+    {
+        super(level, x, y, z, motionX, motionY, motionZ, sprites.get(random));
+        this.setSize(0.02F, 0.02F);
+        this.quadSize *= random.nextFloat() * 1.1F;
+        this.xd *= 0.02F;
+        this.yd *= -1.0F;
+        this.zd *= 0.02F;
+        this.lifetime = (int) (20.0D / Math.random());
     }
 
     @Override
-    public IParticleRenderType getRenderType() {
-        return IParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    protected Layer getLayer()
+    {
+        return Layer.OPAQUE;
     }
 
     @Override
     public void tick()
     {
-        this.prevPosX = this.posX;
-        this.prevPosY = this.posY;
-        this.prevPosZ = this.posZ;
-        if(this.maxAge-- <= 0)
+        this.xo = this.x;
+        this.yo = this.y;
+        this.zo = this.z;
+        if(this.lifetime-- <= 0)
         {
-            this.setExpired();
-        } else {
-            this.move(this.motionX, this.motionY, this.motionZ);
+            this.remove();
+        }
+        else
+        {
+            this.move(this.xd, this.yd, this.zd);
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
-    public static class Factory implements IParticleFactory<BasicParticleType>
+    public record Factory(SpriteSet sprites) implements ParticleProvider<SimpleParticleType>
     {
-
-        private final IAnimatedSprite spriteSet;
-
-        public Factory(IAnimatedSprite sprite)
-        {
-            this.spriteSet = sprite;
-        }
-
-        @Nullable
         @Override
-        public Particle makeParticle(BasicParticleType typeIn, ClientWorld worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            ShowerParticle showerParticle = new ShowerParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
-            showerParticle.setColor(1.0F, 1.0F, 1.0F);
-            showerParticle.selectSpriteRandomly(this.spriteSet);
-            return showerParticle;
+        public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random)
+        {
+            return new ShowerParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, this.sprites, random);
         }
     }
 }

@@ -1,59 +1,33 @@
 package com.nosiphus.furniture.client;
 
-import com.nosiphus.furniture.client.renderer.tileentity.OfficeChairTileEntityRenderer;
-import com.nosiphus.furniture.client.renderer.tileentity.SinkTileEntityRenderer;
+import com.mrcrayfish.furniture.client.event.CreativeScreenEvents;
+import com.mrcrayfish.furniture.client.renderer.tileentity.KitchenSinkBlockEntityRenderer;
+import com.nosiphus.furniture.common.ModTags;
+import com.nosiphus.furniture.core.ModBlockEntities;
 import com.nosiphus.furniture.core.ModBlocks;
-import com.nosiphus.furniture.core.ModTileEntities;
-import com.nosiphus.furniture.client.event.CreativeScreenEvents;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.RenderTypeLookup;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.common.Mod;
+import com.nosiphus.furniture.core.ModCreativeTabs;
+import com.nosiphus.furniture.core.ModParticles;
+import com.nosiphus.furniture.particles.ShowerParticle;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
 
-import java.util.function.Predicate;
+import java.util.List;
 
-/**
- * Author: MrCrayfish
- */
-public class ClientHandler
+public class ClientHandler implements ClientModInitializer
 {
-    public static void setup()
+    @Override
+    public void onInitializeClient()
     {
-        registerTileEntityRenderers();
-        registerLayers();
-
-        if(!ModList.get().isLoaded("filters"))
-        {
-            MinecraftForge.EVENT_BUS.register(new CreativeScreenEvents());
-        }
-        else
-        {
-            //Filters.get().register(FurnitureMod.GROUP, new ResourceLocation(Reference.MOD_ID, "general"), new ItemStack(ModBlocks.CHAIR_OAK));
-            //Filters.get().register(FurnitureMod.GROUP, new ResourceLocation(Reference.MOD_ID, "storage"), new ItemStack(ModBlocks.CABINET_OAK));
-            //Filters.get().register(FurnitureMod.GROUP, new ResourceLocation(Reference.MOD_ID, "bedroom"), new ItemStack(ModBlocks.DESK_OAK));
-            //Filters.get().register(FurnitureMod.GROUP, new ResourceLocation(Reference.MOD_ID, "kitchen"), new ItemStack(ModBlocks.KITCHEN_COUNTER_CYAN));
-            //Filters.get().register(FurnitureMod.GROUP, new ResourceLocation(Reference.MOD_ID, "bathroom"), new ItemStack(ModBlocks.TOILET_LIGHT));
-        }
+        BlockEntityRenderers.register(ModBlockEntities.SINK, context -> new KitchenSinkBlockEntityRenderer(new AABB(2, 12, 2, 12, 15, 14)));
+        ParticleProviderRegistry.getInstance().register(ModParticles.SHOWER_PARTICLE, ShowerParticle.Factory::new);
+        CreativeScreenEvents.register(ModCreativeTabs.MAIN, ModBlocks.items(), () -> List.of(
+                new CreativeScreenEvents.TagFilter(ModTags.Items.GENERAL, new ItemStack(ModBlocks.CHAIR_WHITE_MODERN)),
+                new CreativeScreenEvents.TagFilter(ModTags.Items.STORAGE, new ItemStack(ModBlocks.CABINET_WHITE_MODERN)),
+                new CreativeScreenEvents.TagFilter(ModTags.Items.BEDROOM, new ItemStack(ModBlocks.DESK_WHITE_MODERN)),
+                new CreativeScreenEvents.TagFilter(ModTags.Items.KITCHEN, new ItemStack(ModBlocks.KITCHEN_COUNTER_WHITE_MODERN)),
+                new CreativeScreenEvents.TagFilter(ModTags.Items.BATHROOM, new ItemStack(ModBlocks.TOILET_LIGHT))));
     }
-
-    private static void registerTileEntityRenderers()
-    {
-        //ClientRegistry.bindTileEntityRenderer(ModTileEntities.OFFICE_CHAIR.get(), OfficeChairTileEntityRenderer::new);
-        ClientRegistry.bindTileEntityRenderer(ModTileEntities.SINK.get(), SinkTileEntityRenderer::new);
-    }
-
-    private static void registerLayers()
-    {
-        Predicate<RenderType> cutoutPredicate = renderType -> renderType == RenderType.getCutout();
-        RenderTypeLookup.setRenderLayer(ModBlocks.MICROWAVE_DARK.get(), cutoutPredicate);
-        RenderTypeLookup.setRenderLayer(ModBlocks.MICROWAVE_LIGHT.get(), cutoutPredicate);
-        RenderTypeLookup.setRenderLayer(ModBlocks.OVEN_DARK.get(), cutoutPredicate);
-        RenderTypeLookup.setRenderLayer(ModBlocks.OVEN_LIGHT.get(), cutoutPredicate);
-        RenderTypeLookup.setRenderLayer(ModBlocks.SHOWER_DARK.get(), cutoutPredicate);
-        RenderTypeLookup.setRenderLayer(ModBlocks.SHOWER_LIGHT.get(), cutoutPredicate);
-    }
-
 }

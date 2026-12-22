@@ -1,25 +1,25 @@
 package com.nosiphus.furniture.block;
 
-import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.mrcrayfish.furniture.block.FurnitureWaterloggedBlock;
 import com.mrcrayfish.furniture.util.VoxelShapeHelper;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.item.BlockItemUseContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.state.BooleanProperty;
-import net.minecraft.state.StateContainer;
-import net.minecraft.util.Direction;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.shapes.ISelectionContext;
-import net.minecraft.util.math.shapes.VoxelShape;
-import net.minecraft.world.IBlockReader;
-import net.minecraft.world.IWorld;
-
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public class ModernCoffeeTableBlock extends FurnitureWaterloggedBlock {
 
@@ -34,31 +34,31 @@ public class ModernCoffeeTableBlock extends FurnitureWaterloggedBlock {
     public ModernCoffeeTableBlock(Properties properties)
     {
         super(properties);
-        this.setDefaultState(this.getStateContainer().getBaseState().with(NORTH, false).with(EAST, false).with(SOUTH, false).with(WEST, false).with(TALL, false));
-        SHAPES = this.generateShapes(this.getStateContainer().getValidStates());
+        this.registerDefaultState(this.defaultBlockState().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false).setValue(TALL, false));
+        SHAPES = this.generateShapes(this.getStateDefinition().getPossibleStates());
     }
 
-    private ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
+    private ImmutableMap<BlockState, VoxelShape> generateShapes(List<BlockState> states)
     {
-        final VoxelShape TABLE_TOP_SHORT = Block.makeCuboidShape(0.0, 6.0, 0.0, 16.0, 8.0, 16.0);
-        final VoxelShape TABLE_TOP_TALL = Block.makeCuboidShape(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
-        final VoxelShape LEG_SOUTH_EAST_TALL = Block.makeCuboidShape(13.5, 0.0, 13.5, 15.0, 14.0, 15.0);
-        final VoxelShape LEG_SOUTH_WEST_TALL = Block.makeCuboidShape(1.0, 0.0, 13.5, 2.5, 14.0, 15.0);
-        final VoxelShape LEG_NORTH_WEST_TALL = Block.makeCuboidShape(1.0, 0.0, 1.0, 2.5, 14.0, 2.5);
-        final VoxelShape LEG_NORTH_EAST_TALL = Block.makeCuboidShape(13.5, 0.0, 1.0, 15.0, 14.0, 2.5);
-        final VoxelShape LEG_SOUTH_EAST_SHORT = Block.makeCuboidShape(13.5, 0.0, 13.5, 15.0, 6.0, 15.0);
-        final VoxelShape LEG_SOUTH_WEST_SHORT = Block.makeCuboidShape(1.0, 0.0, 13.5, 2.5, 6.0, 15.0);
-        final VoxelShape LEG_NORTH_WEST_SHORT = Block.makeCuboidShape(1.0, 0.0, 1.0, 2.5, 6.0, 2.5);
-        final VoxelShape LEG_NORTH_EAST_SHORT = Block.makeCuboidShape(13.5, 0.0, 1.0, 15.0, 6.0, 2.5);
+        final VoxelShape TABLE_TOP_SHORT = Block.box(0.0, 6.0, 0.0, 16.0, 8.0, 16.0);
+        final VoxelShape TABLE_TOP_TALL = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
+        final VoxelShape LEG_SOUTH_EAST_TALL = Block.box(13.5, 0.0, 13.5, 15.0, 14.0, 15.0);
+        final VoxelShape LEG_SOUTH_WEST_TALL = Block.box(1.0, 0.0, 13.5, 2.5, 14.0, 15.0);
+        final VoxelShape LEG_NORTH_WEST_TALL = Block.box(1.0, 0.0, 1.0, 2.5, 14.0, 2.5);
+        final VoxelShape LEG_NORTH_EAST_TALL = Block.box(13.5, 0.0, 1.0, 15.0, 14.0, 2.5);
+        final VoxelShape LEG_SOUTH_EAST_SHORT = Block.box(13.5, 0.0, 13.5, 15.0, 6.0, 15.0);
+        final VoxelShape LEG_SOUTH_WEST_SHORT = Block.box(1.0, 0.0, 13.5, 2.5, 6.0, 15.0);
+        final VoxelShape LEG_NORTH_WEST_SHORT = Block.box(1.0, 0.0, 1.0, 2.5, 6.0, 2.5);
+        final VoxelShape LEG_NORTH_EAST_SHORT = Block.box(13.5, 0.0, 1.0, 15.0, 6.0, 2.5);
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for(BlockState state : states)
         {
-            boolean tall = state.get(TALL);
-            boolean north = state.get(NORTH);
-            boolean east = state.get(EAST);
-            boolean south = state.get(SOUTH);
-            boolean west = state.get(WEST);
+            boolean tall = state.getValue(TALL);
+            boolean north = state.getValue(NORTH);
+            boolean east = state.getValue(EAST);
+            boolean south = state.getValue(SOUTH);
+            boolean west = state.getValue(WEST);
 
             List<VoxelShape> shapes = new ArrayList<>();
             shapes.add(tall ? TABLE_TOP_TALL : TABLE_TOP_SHORT);
@@ -84,43 +84,43 @@ public class ModernCoffeeTableBlock extends FurnitureWaterloggedBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, IBlockReader reader, BlockPos pos, ISelectionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter reader, BlockPos pos, CollisionContext context)
     {
         return SHAPES.get(state);
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, IBlockReader reader, BlockPos pos, ISelectionContext context)
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter reader, BlockPos pos, CollisionContext context)
     {
         return SHAPES.get(state);
     }
 
     @Override
-    public BlockState updatePostPlacement(BlockState state, Direction direction, BlockState newState, IWorld world, BlockPos pos, BlockPos newPos)
+    protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos newPos, BlockState newState, RandomSource random)
     {
-        boolean tall = state.get(TALL);
+        boolean tall = state.getValue(TALL);
         boolean north = isCoffeeTable(world, pos, Direction.NORTH, tall);
         boolean east = isCoffeeTable(world, pos, Direction.EAST, tall);
         boolean south = isCoffeeTable(world, pos, Direction.SOUTH, tall);
         boolean west = isCoffeeTable(world, pos, Direction.WEST, tall);
-        return state.with(NORTH, north).with(EAST, east).with(SOUTH, south).with(WEST, west);
+        return state.setValue(NORTH, north).setValue(EAST, east).setValue(SOUTH, south).setValue(WEST, west);
     }
 
-    private boolean isCoffeeTable(IWorld world, BlockPos source, Direction direction, boolean tall)
+    private boolean isCoffeeTable(LevelReader world, BlockPos source, Direction direction, boolean tall)
     {
-        BlockState state = world.getBlockState(source.offset(direction));
-        return state.getBlock() == this && state.get(TALL) == tall;
+        BlockState state = world.getBlockState(source.relative(direction));
+        return state.getBlock() == this && state.getValue(TALL) == tall;
     }
 
     @Nullable
     @Override
-    public BlockState getStateForPlacement(BlockItemUseContext context)
+    public BlockState getStateForPlacement(BlockPlaceContext context)
     {
-        BlockPos pos = context.getPos();
-        BlockState state = context.getWorld().getBlockState(pos);
+        BlockPos pos = context.getClickedPos();
+        BlockState state = context.getLevel().getBlockState(pos);
         if(state.getBlock() == this)
         {
-            return state.with(TALL, true);
+            return state.setValue(TALL, true);
         }
         return super.getStateForPlacement(context);
     }
@@ -137,10 +137,10 @@ public class ModernCoffeeTableBlock extends FurnitureWaterloggedBlock {
     }*/
 
     @Override
-    public boolean isReplaceable(BlockState state, BlockItemUseContext context)
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context)
     {
-        ItemStack stack = context.getItem();
-        return !state.get(TALL) && stack.getItem() == this.asItem();
+        ItemStack stack = context.getItemInHand();
+        return !state.getValue(TALL) && stack.getItem() == this.asItem();
     }
 
     //May be able to switch back in a future forge update
@@ -155,9 +155,9 @@ public class ModernCoffeeTableBlock extends FurnitureWaterloggedBlock {
     }*/
 
     @Override
-    protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder)
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        super.fillStateContainer(builder);
+        super.createBlockStateDefinition(builder);
         builder.add(NORTH);
         builder.add(EAST);
         builder.add(SOUTH);

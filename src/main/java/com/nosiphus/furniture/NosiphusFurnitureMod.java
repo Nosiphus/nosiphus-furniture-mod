@@ -1,50 +1,21 @@
 package com.nosiphus.furniture;
 
-import com.nosiphus.furniture.client.ClientHandler;
-import com.nosiphus.furniture.core.*;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.GatherDataEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import com.nosiphus.furniture.core.ModBlockEntities;
+import com.nosiphus.furniture.core.ModBlocks;
+import com.nosiphus.furniture.core.ModCreativeTabs;
+import com.nosiphus.furniture.core.ModParticles;
+import com.nosiphus.furniture.core.ModSounds;
+import net.fabricmc.api.ModInitializer;
 
-/**
- * Author: MrCrayfish, Nosiphus
- */
-@Mod(Reference.MOD_ID)
-public class NosiphusFurnitureMod
+public class NosiphusFurnitureMod implements ModInitializer
 {
-    public static final ItemGroup GROUP = new ItemGroup(Reference.MOD_ID)
+    @Override
+    public void onInitialize()
     {
-        @Override
-        public ItemStack createIcon()
-        {
-            return new ItemStack(ModBlocks.CHAIR_WHITE_MODERN.get());
-        }
-    };
-
-    public NosiphusFurnitureMod()
-    {
-        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModBlocks.REGISTER.register(eventBus);
-        ModItems.REGISTER.register(eventBus);
-        ModParticles.REGISTER.register(eventBus);
-        ModSounds.REGISTER.register(eventBus);
-        ModTileEntities.REGISTER.register(eventBus);
-        eventBus.addListener(this::onClientSetup);
-        eventBus.addListener(this::onDataSetup);
-    }
-
-    private void onClientSetup(FMLClientSetupEvent event)
-    {
-        ClientHandler.setup();
-    }
-
-    private void onDataSetup(GatherDataEvent event)
-    {
-        DataGenerator dataGenerator = event.getGenerator();
+        ModSounds.init();
+        ModParticles.init();
+        ModBlocks.init();
+        ModBlockEntities.init();
+        ModCreativeTabs.init();
     }
 }
