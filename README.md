@@ -31,3 +31,7 @@ See https://github.com/MrCrayfish/MrCrayfishFurnitureMod/pull/723 for more infor
 CREDITS
 windowsxprules1 for code
 MrCrayFish for original model files
+
+## Building for Minecraft 26.3 (Fabric)
+
+The build expects the 26.3 jar of MrCrayfish's Furniture Mod in `libs/`, see https://github.com/MrCrayfish/MrCrayfishFurnitureMod/pull/838. `gradlew build` makes the jar, `gradlew runClientGameTest` plays through the furniture in a real client.

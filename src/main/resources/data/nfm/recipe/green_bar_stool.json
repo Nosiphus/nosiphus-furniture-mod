@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "CCC",
+    "L L"
+  ],
+  "key": {
+    "W": "minecraft:green_wool",
+    "C": "minecraft:gray_concrete",
+    "L": "minecraft:white_concrete"
+  },
+  "result": {
+    "id": "nfm:green_bar_stool"
+  }
+}

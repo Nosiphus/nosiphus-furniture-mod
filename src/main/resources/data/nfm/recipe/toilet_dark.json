@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GW ",
+    "GGG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gray_concrete",
+    "W": "minecraft:white_concrete"
+  },
+  "result": {
+    "id": "nfm:toilet_dark"
+  }
+}

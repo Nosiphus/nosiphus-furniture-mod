@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "CGC",
+    "CGC"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:gray_concrete"
+  },
+  "result": {
+    "id": "nfm:shower_dark"
+  }
+}

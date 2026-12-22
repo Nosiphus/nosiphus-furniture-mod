@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "C": "minecraft:red_concrete",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "nfm:red_modern_kitchen_counter"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "nfm",
+  "version": "${version}",
+  "name": "Nosiphus Furniture Mod",
+  "description": "Nosiphus Furniture Mod is an addon to MrCrayFish's Furniture Mod that readds old furniture",
+  "authors": [
+    "Nosiphus"
+  ],
+  "contributors": [
+    "MrCrayFish",
+    "Ocelot"
+  ],
+  "contact": {
+    "homepage": "https://www.nosiphus.com/",
+    "issues": "https://github.com/Nosiphus/nosiphus-furniture/issues",
+    "sources": "https://github.com/Nosiphus/nosiphus-furniture"
+  },
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.nosiphus.furniture.NosiphusFurnitureMod"
+    ],
+    "client": [
+      "com.nosiphus.furniture.client.ClientHandler"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "cfm": "*"
+  }
+}

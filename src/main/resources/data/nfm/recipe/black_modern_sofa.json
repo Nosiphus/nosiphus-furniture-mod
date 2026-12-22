@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W  ",
+    "WWW",
+    "C C"
+  ],
+  "key": {
+    "W": "minecraft:black_wool",
+    "C": "minecraft:light_gray_concrete"
+  },
+  "result": {
+    "id": "nfm:black_modern_sofa"
+  }
+}

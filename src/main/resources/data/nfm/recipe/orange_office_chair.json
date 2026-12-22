@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GWG",
+    "GLG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:gray_concrete",
+    "W": "minecraft:orange_wool",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "nfm:orange_office_chair"
+  }
+}

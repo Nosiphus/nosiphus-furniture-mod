@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IIC",
+    "GGB",
+    "IIC"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:white_stained_glass_pane",
+    "B": "minecraft:stone_button",
+    "C": "minecraft:white_concrete"
+  },
+  "result": {
+    "id": "nfm:microwave_light"
+  }
+}

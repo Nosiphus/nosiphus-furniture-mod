@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "S  ",
+    "S  "
+  ],
+  "key": {
+    "C": "minecraft:cyan_concrete",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "nfm:cyan_modern_desk"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "CCC",
+    "L L"
+  ],
+  "key": {
+    "W": "minecraft:cyan_wool",
+    "C": "minecraft:gray_concrete",
+    "L": "minecraft:white_concrete"
+  },
+  "result": {
+    "id": "nfm:cyan_bar_stool"
+  }
+}

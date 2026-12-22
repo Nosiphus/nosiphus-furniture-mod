@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "CCC",
+    "S S"
+  ],
+  "key": {
+    "C": "minecraft:red_concrete",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "nfm:red_modern_coffee_table"
+  }
+}

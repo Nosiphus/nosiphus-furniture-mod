@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "S S",
+    "SCS"
+  ],
+  "key": {
+    "C": "minecraft:light_blue_concrete",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "id": "nfm:light_blue_modern_cabinet"
+  }
+}
