@@ -34,17 +34,56 @@ public class OutdoorTableBlock extends FurnitureWaterloggedBlock {
     }
 
     private ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states) {
-        final VoxelShape[] LID = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(4.5, 14.0, 4.5, 11.5, 15.0, 11.5), Direction.EAST));
-        final VoxelShape[] HANDLE_TOP = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(7.5, 12.0, 2.5, 8.5, 13.0, 4.5), Direction.EAST));
-        final VoxelShape[] HANDLE_MIDDLE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(7.5, 7.0, 2.5, 8.5, 12.0, 3.5), Direction.EAST));
-        final VoxelShape[] HANDLE_BOTTOM = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(7.5, 6.0, 2.5, 8.5, 7.0, 4.0), Direction.EAST));
-        final VoxelShape[] CUP = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(4.5, 5.0, 4.5, 11.5, 14.0, 11.5), Direction.EAST));
-        final VoxelShape[] BASE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(5.0, 0.0, 5.0, 11.0, 5.0, 11.0), Direction.EAST));
+        final VoxelShape LEG_NORTH_WEST = Block.box(0.2, 0.0, 0.2, 2.2, 14.0, 2.2);
+        final VoxelShape LEG_NORTH_EAST = Block.box(13.8, 0.0, 0.2, 15.8, 14.0, 2.2);
+        final VoxelShape LEG_SOUTH_WEST = Block.box(0.2, 0.0, 13.8, 2.2, 14.0, 15.8);
+        final VoxelShape LEG_SOUTH_EAST = Block.box(13.8, 0.0, 13.8, 15.8, 14.0, 15.8);
+
+        final VoxelShape BEAM_NORTH = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 2.0);
+        final VoxelShape BEAM_SOUTH = Block.box(0.0, 14.0, 14.0, 16.0, 16.0, 16.0);
+        final VoxelShape BEAM_WEST = Block.box(0.0, 14.0, 0.0, 2.0, 16.0, 16.0);
+        final VoxelShape BEAM_EAST = Block.box(14.0, 14.0, 0.0, 16.0, 16.0, 16.0);
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for (BlockState state : states) {
+            boolean north = state.getValue(NORTH);
+            boolean east = state.getValue(EAST);
+            boolean south = state.getValue(SOUTH);
+            boolean west = state.getValue(WEST);
+
             List<VoxelShape> shapes = new ArrayList<>();
 
+            double minX = west ? 0.0 : 2.0;
+            double maxX = east ? 16.0 : 14.0;
+            double minZ = north ? 0.0 : 2.0;
+            double maxZ = south ? 16.0 : 14.0;
+            shapes.add(Block.box(minX, 15.0, minZ, maxX, 16.0, maxZ));
+
+            if (!north) {
+                shapes.add(BEAM_NORTH);
+            }
+            if (!south) {
+                shapes.add(BEAM_SOUTH);
+            }
+            if (!west) {
+                shapes.add(BEAM_WEST);
+            }
+            if (!east) {
+                shapes.add(BEAM_EAST);
+            }
+
+            if (!north && !west) {
+                shapes.add(LEG_NORTH_WEST);
+            }
+            if (!north && !east) {
+                shapes.add(LEG_NORTH_EAST);
+            }
+            if (!south && !west) {
+                shapes.add(LEG_SOUTH_WEST);
+            }
+            if (!south && !east) {
+                shapes.add(LEG_SOUTH_EAST);
+            }
 
             builder.put(state, VoxelShapeHelper.combineAll(shapes));
         }

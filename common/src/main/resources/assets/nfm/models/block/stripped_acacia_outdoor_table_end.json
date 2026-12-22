@@ -1,0 +1,11 @@
+{
+	"parent": "nfm:block/outdoor_table_end",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/acacia_planks",
+        "1": "minecraft:block/stripped_acacia_log",
+        "2": "minecraft:block/brown_stained_glass",
+		"particle": "minecraft:block/acacia_planks"
+    }
+}

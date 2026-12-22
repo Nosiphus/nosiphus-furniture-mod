@@ -135,6 +135,30 @@ public class NosiphusFurnitureModFabricClient implements ClientModInitializer {
         addIfPresent(translucentBlocks, ModBlocks.MAGENTA_CUP);
         addIfPresent(translucentBlocks, ModBlocks.PINK_CUP);
 
+        // Outdoor Tables
+        addIfPresent(translucentBlocks, ModBlocks.OAK_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.SPRUCE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.BIRCH_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.JUNGLE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.ACACIA_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.DARK_OAK_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.MANGROVE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.CHERRY_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.CRIMSON_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.WARPED_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.BAMBOO_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_OAK_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_SPRUCE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_BIRCH_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_JUNGLE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_ACACIA_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_DARK_OAK_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_MANGROVE_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_CHERRY_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_CRIMSON_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_WARPED_OUTDOOR_TABLE);
+        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_BAMBOO_OUTDOOR_TABLE);
+
         // Appliances
         addIfPresent(translucentBlocks, ModBlocks.BLENDER_LIGHT);
         addIfPresent(translucentBlocks, ModBlocks.BLENDER_DARK);

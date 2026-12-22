@@ -1,0 +1,11 @@
+{
+    "parent": "nfm:block/outdoor_table_corner",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+	"textures": {
+        "0": "minecraft:block/oak_planks",
+        "1": "minecraft:block/oak_log",
+        "2": "minecraft:block/brown_stained_glass",
+		"particle": "minecraft:block/oak_planks"
+    }
+}
