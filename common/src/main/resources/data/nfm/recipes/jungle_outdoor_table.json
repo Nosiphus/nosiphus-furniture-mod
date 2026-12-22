@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:jungle_log"
+        },
+        "G": {
+            "item": "minecraft:brown_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:jungle_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:jungle_outdoor_table"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:bamboo_block"
+        },
+        "G": {
+            "item": "minecraft:yellow_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:bamboo_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:bamboo_outdoor_table"
+    }
+}

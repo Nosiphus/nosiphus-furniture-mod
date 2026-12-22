@@ -3,7 +3,7 @@
 	"ambientocclusion": false,
 	"render_type": "translucent",
 	"textures": {
-        "0": "minecraft:block/brown_stained_glass",
+        "0": "minecraft:block/orange_stained_glass",
 		"particle": "minecraft:block/acacia_planks"
     }
 }

@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:acacia_log"
+        },
+        "G": {
+            "item": "minecraft:orange_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:acacia_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:acacia_outdoor_table"
+    }
+}

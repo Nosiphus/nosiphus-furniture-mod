@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:stripped_crimson_stem"
+        },
+        "G": {
+            "item": "minecraft:red_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:crimson_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:stripped_crimson_outdoor_table"
+    }
+}

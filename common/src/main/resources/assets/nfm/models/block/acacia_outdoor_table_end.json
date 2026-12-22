@@ -5,7 +5,7 @@
     "textures": {
         "0": "minecraft:block/acacia_planks",
         "1": "minecraft:block/acacia_log",
-        "2": "minecraft:block/brown_stained_glass",
+        "2": "minecraft:block/orange_stained_glass",
 		"particle": "minecraft:block/acacia_planks"
     }
 }

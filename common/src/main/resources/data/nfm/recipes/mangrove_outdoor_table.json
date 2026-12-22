@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:mangrove_log"
+        },
+        "G": {
+            "item": "minecraft:brown_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:mangrove_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:mangrove_outdoor_table"
+    }
+}

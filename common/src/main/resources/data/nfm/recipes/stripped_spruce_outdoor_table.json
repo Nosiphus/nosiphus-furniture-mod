@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:stripped_spruce_log"
+        },
+        "G": {
+            "item": "minecraft:brown_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:spruce_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:stripped_spruce_outdoor_table"
+    }
+}

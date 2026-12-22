@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:stripped_warped_stem"
+        },
+        "G": {
+            "item": "minecraft:cyan_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:warped_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:stripped_warped_outdoor_table"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:stripped_cherry_log"
+        },
+        "G": {
+            "item": "minecraft:pink_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:cherry_planks"
+        }
+    },
+    "result": {
+        "item": "nfm:stripped_cherry_outdoor_table"
+    }
+}
