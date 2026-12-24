@@ -79,6 +79,10 @@ dependencies {
     implementation fg.deobf("net.mehvahdjukaar:moonlight-forge:${moonlight_version}:forge") { transitive = false }
 
     runtimeOnly fg.deobf("curse.maven:catalogue-459701:4766090")
+
+    runtimeOnly fg.deobf("curse.maven:biomes-o-plenty-220318:6364065")
+    runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
+    runtimeOnly fg.deobf("curse.maven:terrablender-563928:6290448")
 }
 
 mixin {

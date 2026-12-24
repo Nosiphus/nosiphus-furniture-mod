@@ -5,6 +5,7 @@ import com.nosiphus.furniture.tags.ModBlockTags;
 import com.nosiphus.furniture.tags.ModItemTags;
 import com.nosiphus.furniture.world.level.block.*;
 import com.nosiphus.furniture.world.level.block.entity.ModBlockEntityTypes;
+import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
@@ -68,24 +69,24 @@ public class EveryCompatModule extends SimpleModule {
 
         outdoorTables = SimpleEntrySet.builder(WoodType.class, "outdoor_table",
                         ModBlocks.OAK_OUTDOOR_TABLE, () -> VanillaWoodTypes.OAK,
-                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(w.log).noOcclusion())
-                )
+                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(w.log)))
                 .addTag(ModBlockTags.OUTDOOR_TABLES, Registries.BLOCK)
                 .addTag(ModItemTags.OUTDOOR_TABLES, Registries.ITEM)
                 .setTabKey(tab)
                 .defaultRecipe()
+                .setRenderType(RenderLayer.TRANSLUCENT)
                 .build();
         this.addEntry(outdoorTables);
 
         strippedOutdoorTables = SimpleEntrySet.builder(WoodType.class, "outdoor_table", "stripped",
                         ModBlocks.STRIPPED_OAK_OUTDOOR_TABLE, () -> VanillaWoodTypes.OAK,
-                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(Objects.requireNonNull(w.getBlockOfThis("stripped_log"))).noOcclusion())
-                )
+                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(w.log)))
                 .requiresChildren("stripped_log")
                 .addTag(ModBlockTags.OUTDOOR_TABLES, Registries.BLOCK)
                 .addTag(ModItemTags.OUTDOOR_TABLES, Registries.ITEM)
                 .setTabKey(tab)
                 .defaultRecipe()
+                .setRenderType(RenderLayer.TRANSLUCENT)
                 .build();
         this.addEntry(strippedOutdoorTables);
 

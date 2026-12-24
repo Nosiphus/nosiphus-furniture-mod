@@ -14,7 +14,9 @@ import com.nosiphus.furniture.world.entity.ModEntityTypes;
 import com.nosiphus.furniture.world.inventory.ModMenuTypes;
 import com.nosiphus.furniture.world.item.CupItem;
 import com.nosiphus.furniture.world.item.ModCreativeModeTabsFabric;
+import com.nosiphus.furniture.world.level.block.CupBlock;
 import com.nosiphus.furniture.world.level.block.ModBlocks;
+import com.nosiphus.furniture.world.level.block.OutdoorTableBlock;
 import com.nosiphus.furniture.world.level.block.entity.ModBlockEntityTypes;
 import com.nosiphus.furniture.world.level.fluid.ModFluids;
 import net.fabricmc.api.ClientModInitializer;
@@ -117,47 +119,18 @@ public class NosiphusFurnitureModFabricClient implements ClientModInitializer {
         addIfPresent(translucentBlocks, ModBlocks.COOKIE_JAR);
 
         // Cups
-        addIfPresent(translucentBlocks, ModBlocks.WHITE_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.LIGHT_GRAY_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.GRAY_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.BLACK_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.BROWN_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.RED_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.ORANGE_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.BEIGE_CUP); // Optional YogMod variant
-        addIfPresent(translucentBlocks, ModBlocks.YELLOW_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.LIME_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.GREEN_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.CYAN_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.LIGHT_BLUE_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.BLUE_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.PURPLE_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.MAGENTA_CUP);
-        addIfPresent(translucentBlocks, ModBlocks.PINK_CUP);
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof CupBlock) {
+                translucentBlocks.add(block);
+            }
+        }
 
         // Outdoor Tables
-        addIfPresent(translucentBlocks, ModBlocks.OAK_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.SPRUCE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.BIRCH_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.JUNGLE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.ACACIA_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.DARK_OAK_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.MANGROVE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.CHERRY_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.CRIMSON_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.WARPED_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.BAMBOO_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_OAK_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_SPRUCE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_BIRCH_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_JUNGLE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_ACACIA_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_DARK_OAK_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_MANGROVE_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_CHERRY_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_CRIMSON_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_WARPED_OUTDOOR_TABLE);
-        addIfPresent(translucentBlocks, ModBlocks.STRIPPED_BAMBOO_OUTDOOR_TABLE);
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof OutdoorTableBlock) {
+                translucentBlocks.add(block);
+            }
+        }
 
         // Appliances
         addIfPresent(translucentBlocks, ModBlocks.BLENDER_LIGHT);

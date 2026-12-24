@@ -30,6 +30,12 @@ dependencies {
     modLocalRuntime "curse.maven:modmenu-308702:5162837"
     modLocalRuntime "curse.maven:text-placeholder-api-1037459:6131409"
 
+    modRuntimeOnly "curse.maven:biomes-o-plenty-220318:6364066"
+    modRuntimeOnly "curse.maven:forge-config-api-port-547434:7260491"
+    modRuntimeOnly "curse.maven:glitchcore-955399:5787838"
+    modRuntimeOnly "curse.maven:terrablender-fabric-565956:6290449"
+    modRuntimeOnly 'net.jodah:typetools:0.6.3'
+
     include project(":nfm-stub")
 }
 
