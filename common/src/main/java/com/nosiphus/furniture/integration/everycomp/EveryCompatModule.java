@@ -8,6 +8,8 @@ import com.nosiphus.furniture.world.level.block.entity.ModBlockEntityTypes;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
+import net.mehvahdjukaar.every_compat.dynamicpack.ClientDynamicResourcesHandler;
+import net.mehvahdjukaar.moonlight.api.events.AfterLanguageLoadEvent;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -103,5 +105,33 @@ public class EveryCompatModule extends SimpleModule {
         this.addEntry(waterTanks);
 
     }
+
+    @Override
+    public void addTranslations(ClientDynamicResourcesHandler handler, AfterLanguageLoadEvent lang) {
+        super.addTranslations(handler, lang);
+
+        outdoorTables.blocks.forEach((wood, block) -> {
+            String desc = block.getDescriptionId();
+            if (lang.getEntry(desc) == null) {
+                String woodName = lang.getEntry(wood.getTranslationKey());
+                if (woodName == null) {
+                    woodName = wood.getReadableName();
+                }
+                lang.addEntry(desc, woodName + " Outdoor Table");
+            }
+        });
+
+        strippedOutdoorTables.blocks.forEach((wood, block) -> {
+            String desc = block.getDescriptionId();
+            if (lang.getEntry(desc) == null) {
+                String woodName = lang.getEntry(wood.getTranslationKey());
+                if (woodName == null) {
+                    woodName = wood.getReadableName();
+                }
+                lang.addEntry(desc, "Stripped " + woodName + " Outdoor Table");
+            }
+        });
+    }
+
 
 }
