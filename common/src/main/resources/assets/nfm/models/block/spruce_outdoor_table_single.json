@@ -1,0 +1,11 @@
+{
+	"parent": "nfm:block/outdoor_table_single",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/spruce_planks",
+        "1": "minecraft:block/spruce_log",
+        "2": "minecraft:block/brown_stained_glass",
+		"particle": "minecraft:block/spruce_planks"
+    }
+}

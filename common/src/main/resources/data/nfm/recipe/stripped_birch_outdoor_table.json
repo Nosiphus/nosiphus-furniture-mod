@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LGL",
+        "P P",
+        "P P"
+    ],
+    "key": {
+        "L": {
+            "item": "minecraft:stripped_birch_log"
+        },
+        "G": {
+            "item": "minecraft:white_stained_glass"
+        },
+		"P": {
+            "item": "minecraft:birch_planks"
+        }
+    },
+    "result": {
+        "id": "nfm:stripped_birch_outdoor_table"
+    }
+}

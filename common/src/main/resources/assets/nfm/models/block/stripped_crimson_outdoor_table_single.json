@@ -1,0 +1,11 @@
+{
+	"parent": "nfm:block/outdoor_table_single",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/crimson_planks",
+        "1": "minecraft:block/stripped_crimson_stem",
+        "2": "minecraft:block/red_stained_glass",
+		"particle": "minecraft:block/crimson_planks"
+    }
+}

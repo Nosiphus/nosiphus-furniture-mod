@@ -1,0 +1,73 @@
+{
+    "variants": {
+        "north=true,east=true,south=false,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_corner",
+            "y": 0
+        },
+        "north=true,east=false,south=false,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_corner",
+            "y": 270,
+            "uvlock": true
+        },
+        "north=false,east=true,south=true,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_corner",
+            "y": 90,
+            "uvlock": true
+        },
+        "north=false,east=false,south=true,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_corner",
+            "y": 180,
+            "uvlock": true
+        },
+        "north=true,east=false,south=false,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_end"
+        },
+        "north=false,east=true,south=false,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_end",
+            "y": 90,
+            "uvlock": true
+        },
+        "north=false,east=false,south=false,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_end",
+            "y": 270,
+            "uvlock": true
+        },
+        "north=false,east=false,south=true,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_end",
+            "y": 180,
+            "uvlock": true
+        },
+        "north=false,east=false,south=false,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_single"
+        },
+        "north=true,east=false,south=true,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_middle",
+            "y": 90,
+            "uvlock": true
+        },
+        "north=true,east=false,south=true,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_three",
+            "y": 270,
+            "uvlock": true
+        },
+        "north=true,east=true,south=true,west=false": {
+            "model": "nfm:block/crimson_outdoor_table_three",
+            "y": 90,
+            "uvlock": true
+        },
+        "north=false,east=true,south=false,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_middle"
+        },
+        "north=true,east=true,south=false,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_three"
+        },
+        "north=false,east=true,south=true,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_three",
+            "y": 180,
+            "uvlock": true
+        },
+        "north=true,east=true,south=true,west=true": {
+            "model": "nfm:block/crimson_outdoor_table_all"
+        }
+    }
+}

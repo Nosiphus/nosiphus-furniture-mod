@@ -1,0 +1,10 @@
+{
+	"parent": "nfm:block/outdoor_table_middle",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/stripped_oak_log",
+        "1": "minecraft:block/brown_stained_glass",
+		"particle": "minecraft:block/oak_planks"
+    }
+}

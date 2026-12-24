@@ -555,6 +555,30 @@ public class ModItems {
     public static final Supplier<BlockItem> BLACKSTONE_TAP = registerBlockItem("blackstone_tap", ModBlocks.BLACKSTONE_TAP);
     public static final Supplier<BlockItem> DEEPSLATE_TAP = registerBlockItem("deepslate_tap", ModBlocks.DEEPSLATE_TAP);
 
+    // Outdoor Tables
+    public static final Supplier<BlockItem> OAK_OUTDOOR_TABLE = registerBlockItem("oak_outdoor_table", ModBlocks.OAK_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> SPRUCE_OUTDOOR_TABLE = registerBlockItem("spruce_outdoor_table", ModBlocks.SPRUCE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> BIRCH_OUTDOOR_TABLE = registerBlockItem("birch_outdoor_table", ModBlocks.BIRCH_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> JUNGLE_OUTDOOR_TABLE = registerBlockItem("jungle_outdoor_table", ModBlocks.JUNGLE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> ACACIA_OUTDOOR_TABLE = registerBlockItem("acacia_outdoor_table", ModBlocks.ACACIA_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> DARK_OAK_OUTDOOR_TABLE = registerBlockItem("dark_oak_outdoor_table", ModBlocks.DARK_OAK_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> MANGROVE_OUTDOOR_TABLE = registerBlockItem("mangrove_outdoor_table", ModBlocks.MANGROVE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> CHERRY_OUTDOOR_TABLE = registerBlockItem("cherry_outdoor_table", ModBlocks.CHERRY_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> CRIMSON_OUTDOOR_TABLE = registerBlockItem("crimson_outdoor_table", ModBlocks.CRIMSON_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> WARPED_OUTDOOR_TABLE = registerBlockItem("warped_outdoor_table", ModBlocks.WARPED_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> BAMBOO_OUTDOOR_TABLE = registerBlockItem("bamboo_outdoor_table", ModBlocks.BAMBOO_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_OAK_OUTDOOR_TABLE = registerBlockItem("stripped_oak_outdoor_table", ModBlocks.STRIPPED_OAK_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_SPRUCE_OUTDOOR_TABLE = registerBlockItem("stripped_spruce_outdoor_table", ModBlocks.STRIPPED_SPRUCE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_BIRCH_OUTDOOR_TABLE = registerBlockItem("stripped_birch_outdoor_table", ModBlocks.STRIPPED_BIRCH_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_JUNGLE_OUTDOOR_TABLE = registerBlockItem("stripped_jungle_outdoor_table", ModBlocks.STRIPPED_JUNGLE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_ACACIA_OUTDOOR_TABLE = registerBlockItem("stripped_acacia_outdoor_table", ModBlocks.STRIPPED_ACACIA_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_DARK_OAK_OUTDOOR_TABLE = registerBlockItem("stripped_dark_oak_outdoor_table", ModBlocks.STRIPPED_DARK_OAK_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_MANGROVE_OUTDOOR_TABLE = registerBlockItem("stripped_mangrove_outdoor_table", ModBlocks.STRIPPED_MANGROVE_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_CHERRY_OUTDOOR_TABLE = registerBlockItem("stripped_cherry_outdoor_table", ModBlocks.STRIPPED_CHERRY_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_CRIMSON_OUTDOOR_TABLE = registerBlockItem("stripped_crimson_outdoor_table", ModBlocks.STRIPPED_CRIMSON_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_WARPED_OUTDOOR_TABLE = registerBlockItem("stripped_warped_outdoor_table", ModBlocks.STRIPPED_WARPED_OUTDOOR_TABLE);
+    public static final Supplier<BlockItem> STRIPPED_BAMBOO_OUTDOOR_TABLE = registerBlockItem("stripped_bamboo_outdoor_table", ModBlocks.STRIPPED_BAMBOO_OUTDOOR_TABLE);
+
     // Water Tanks
     public static final Supplier<BlockItem> OAK_WATER_TANK = registerBlockItem("oak_water_tank", ModBlocks.OAK_WATER_TANK);
     public static final Supplier<BlockItem> SPRUCE_WATER_TANK = registerBlockItem("spruce_water_tank", ModBlocks.SPRUCE_WATER_TANK);

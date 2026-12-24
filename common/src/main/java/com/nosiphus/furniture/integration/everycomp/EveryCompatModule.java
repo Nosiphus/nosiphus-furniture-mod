@@ -3,13 +3,13 @@ package com.nosiphus.furniture.integration.everycomp;
 import com.nosiphus.furniture.NosiphusFurnitureMod;
 import com.nosiphus.furniture.tags.ModBlockTags;
 import com.nosiphus.furniture.tags.ModItemTags;
-import com.nosiphus.furniture.world.level.block.ChoppingBoardBlock;
-import com.nosiphus.furniture.world.level.block.DoorBellBlock;
-import com.nosiphus.furniture.world.level.block.ModBlocks;
-import com.nosiphus.furniture.world.level.block.WaterTankBlock;
+import com.nosiphus.furniture.world.level.block.*;
 import com.nosiphus.furniture.world.level.block.entity.ModBlockEntityTypes;
+import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
+import net.mehvahdjukaar.every_compat.dynamicpack.ClientDynamicResourcesHandler;
+import net.mehvahdjukaar.moonlight.api.events.AfterLanguageLoadEvent;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -25,6 +25,8 @@ public class EveryCompatModule extends SimpleModule {
     public final SimpleEntrySet<WoodType, Block> choppingBoards;
     public final SimpleEntrySet<WoodType, Block> doorBells;
     public final SimpleEntrySet<WoodType, Block> strippedDoorBells;
+    public final SimpleEntrySet<WoodType, Block> outdoorTables;
+    public final SimpleEntrySet<WoodType, Block> strippedOutdoorTables;
     public final SimpleEntrySet<WoodType, Block> waterTanks;
 
     public EveryCompatModule(String modId) {
@@ -67,6 +69,29 @@ public class EveryCompatModule extends SimpleModule {
                 .build();
         this.addEntry(strippedDoorBells);
 
+        outdoorTables = SimpleEntrySet.builder(WoodType.class, "outdoor_table",
+                        ModBlocks.OAK_OUTDOOR_TABLE, () -> VanillaWoodTypes.OAK,
+                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(w.log)))
+                .addTag(ModBlockTags.OUTDOOR_TABLES, Registries.BLOCK)
+                .addTag(ModItemTags.OUTDOOR_TABLES, Registries.ITEM)
+                .setTabKey(tab)
+                .defaultRecipe()
+                .setRenderType(RenderLayer.TRANSLUCENT)
+                .build();
+        this.addEntry(outdoorTables);
+
+        strippedOutdoorTables = SimpleEntrySet.builder(WoodType.class, "outdoor_table", "stripped",
+                        ModBlocks.STRIPPED_OAK_OUTDOOR_TABLE, () -> VanillaWoodTypes.OAK,
+                        w -> new OutdoorTableBlock(Utils.copyPropertySafe(w.log)))
+                .requiresChildren("stripped_log")
+                .addTag(ModBlockTags.OUTDOOR_TABLES, Registries.BLOCK)
+                .addTag(ModItemTags.OUTDOOR_TABLES, Registries.ITEM)
+                .setTabKey(tab)
+                .defaultRecipe()
+                .setRenderType(RenderLayer.TRANSLUCENT)
+                .build();
+        this.addEntry(strippedOutdoorTables);
+
         waterTanks = SimpleEntrySet.builder(WoodType.class, "water_tank",
                         ModBlocks.OAK_WATER_TANK, () -> VanillaWoodTypes.OAK,
                         w -> new WaterTankBlock(Utils.copyPropertySafe(Blocks.CAULDRON).noOcclusion())
@@ -79,6 +104,33 @@ public class EveryCompatModule extends SimpleModule {
                 .build();
         this.addEntry(waterTanks);
 
+    }
+
+    @Override
+    public void addTranslations(ClientDynamicResourcesHandler handler, AfterLanguageLoadEvent lang) {
+        super.addTranslations(handler, lang);
+
+        outdoorTables.blocks.forEach((wood, block) -> {
+            String desc = block.getDescriptionId();
+            if (lang.getEntry(desc) == null) {
+                String woodName = lang.getEntry(wood.getTranslationKey());
+                if (woodName == null) {
+                    woodName = wood.getReadableName();
+                }
+                lang.addEntry(desc, woodName + " Outdoor Table");
+            }
+        });
+
+        strippedOutdoorTables.blocks.forEach((wood, block) -> {
+            String desc = block.getDescriptionId();
+            if (lang.getEntry(desc) == null) {
+                String woodName = lang.getEntry(wood.getTranslationKey());
+                if (woodName == null) {
+                    woodName = wood.getReadableName();
+                }
+                lang.addEntry(desc, "Stripped " + woodName + " Outdoor Table");
+            }
+        });
     }
 
 }

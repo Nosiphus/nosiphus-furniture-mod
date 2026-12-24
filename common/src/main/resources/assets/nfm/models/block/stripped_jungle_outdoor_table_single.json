@@ -1,0 +1,11 @@
+{
+	"parent": "nfm:block/outdoor_table_single",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/jungle_planks",
+        "1": "minecraft:block/stripped_jungle_log",
+        "2": "minecraft:block/brown_stained_glass",
+		"particle": "minecraft:block/jungle_planks"
+    }
+}

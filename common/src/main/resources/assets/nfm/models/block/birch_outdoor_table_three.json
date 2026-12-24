@@ -1,0 +1,10 @@
+{
+	"parent": "nfm:block/outdoor_table_three",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+    "textures": {
+        "0": "minecraft:block/birch_log",
+        "1": "minecraft:block/white_stained_glass",
+		"particle": "minecraft:block/birch_planks"
+    }
+}

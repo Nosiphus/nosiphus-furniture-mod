@@ -1,0 +1,11 @@
+{
+    "parent": "nfm:block/outdoor_table_corner",
+	"ambientocclusion": false,
+	"render_type": "translucent",
+	"textures": {
+        "0": "minecraft:block/cherry_planks",
+        "1": "minecraft:block/cherry_log",
+        "2": "minecraft:block/pink_stained_glass",
+		"particle": "minecraft:block/cherry_planks"
+    }
+}

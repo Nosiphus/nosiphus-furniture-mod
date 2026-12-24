@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "nfm:oak_outdoor_table", "required": false },
+    { "id": "nfm:spruce_outdoor_table", "required": false },
+    { "id": "nfm:birch_outdoor_table", "required": false },
+    { "id": "nfm:jungle_outdoor_table", "required": false },
+    { "id": "nfm:acacia_outdoor_table", "required": false },
+    { "id": "nfm:dark_oak_outdoor_table", "required": false },
+    { "id": "nfm:crimson_outdoor_table", "required": false },
+    { "id": "nfm:warped_outdoor_table", "required": false },
+    { "id": "nfm:mangrove_outdoor_table", "required": false },
+    { "id": "nfm:cherry_outdoor_table", "required": false },
+    { "id": "nfm:bamboo_outdoor_table", "required": false },
+    { "id": "nfm:stripped_oak_outdoor_table", "required": false },
+    { "id": "nfm:stripped_spruce_outdoor_table", "required": false },
+    { "id": "nfm:stripped_birch_outdoor_table", "required": false },
+    { "id": "nfm:stripped_jungle_outdoor_table", "required": false },
+    { "id": "nfm:stripped_acacia_outdoor_table", "required": false },
+    { "id": "nfm:stripped_dark_oak_outdoor_table", "required": false },
+    { "id": "nfm:stripped_crimson_outdoor_table", "required": false },
+    { "id": "nfm:stripped_warped_outdoor_table", "required": false },
+    { "id": "nfm:stripped_mangrove_outdoor_table", "required": false },
+    { "id": "nfm:stripped_cherry_outdoor_table", "required": false },
+    { "id": "nfm:stripped_bamboo_outdoor_table", "required": false }
+  ]
+}

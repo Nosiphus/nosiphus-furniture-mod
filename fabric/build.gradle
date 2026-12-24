@@ -29,6 +29,13 @@ dependencies {
     modLocalRuntime "curse.maven:text-placeholder-api-1037459:6131327"
     modLocalRuntime "curse.maven:catalogue-459701:6926812"
 
+    modRuntimeOnly "curse.maven:biomes-o-plenty-220318:8288122"
+    modRuntimeOnly "curse.maven:glitchcore-955399:8109791"
+    modRuntimeOnly "curse.maven:terrablender-fabric-565956:6054948"
+    modRuntimeOnly("com.electronwill.night-config:toml:3.6.7")
+    modRuntimeOnly("com.electronwill.night-config:core:3.6.7")
+    modRuntimeOnly 'net.jodah:typetools:0.6.3'
+
     include project(":nfm-stub")
 }
 
