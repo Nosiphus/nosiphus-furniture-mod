@@ -1,0 +1,94 @@
+package com.nosiphus.furniture.world.level.block;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+import com.mrcrayfish.furniture.world.level.block.FurnitureHorizontalBlock;
+import com.mrcrayfish.furniture.world.phys.shapes.VoxelShapeHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SwitchBlock extends FurnitureHorizontalBlock {
+
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+
+    public final ImmutableMap<BlockState, VoxelShape> SHAPES;
+
+    public SwitchBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH).setValue(POWERED, Boolean.FALSE));
+        SHAPES = this.generateShapes(this.getStateDefinition().getPossibleStates());
+    }
+
+    private ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states) {
+        final VoxelShape[] TOP_SIDE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(6.7, 10.3, 0.0, 9.3, 12.0, 0.9), Direction.EAST));
+        final VoxelShape[] LEFT_SIDE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(5.0, 4.0, 0.0, 6.7, 12.0, 0.9), Direction.EAST));
+        final VoxelShape[] RIGHT_SIDE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(9.3, 4.0, 0.0, 11.0, 12.0, 0.9), Direction.EAST));
+        final VoxelShape[] BOTTOM_SIDE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(6.7, 4.0, 0.0, 9.3, 5.7, 0.9), Direction.EAST));
+        final VoxelShape[] TOP_BORDER = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(6.7, 10.0, 0.0, 9.3, 10.3, 1.0), Direction.EAST));
+        final VoxelShape[] LEFT_BORDER = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(6.7, 6.0, 0.0, 7.0, 10.0, 1.0), Direction.EAST));
+        final VoxelShape[] RIGHT_BORDER = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(9.0, 6.0, 0.0, 9.3, 10.0, 1.0), Direction.EAST));
+        final VoxelShape[] BOTTOM_BORDER = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(6.7, 5.7, 0.0, 9.3, 6.0, 1.0), Direction.EAST));
+        final VoxelShape[] BACK = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(5.0, 4.0, 0.0, 11.0, 12.0, 0.9), Direction.EAST));
+
+        ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
+        for (BlockState state : states) {
+            Direction direction = state.getValue(DIRECTION);
+            List<VoxelShape> shapes = new ArrayList<>();
+            shapes.add(TOP_SIDE[direction.get2DDataValue()]);
+            shapes.add(LEFT_SIDE[direction.get2DDataValue()]);
+            shapes.add(RIGHT_SIDE[direction.get2DDataValue()]);
+            shapes.add(BOTTOM_SIDE[direction.get2DDataValue()]);
+            shapes.add(TOP_BORDER[direction.get2DDataValue()]);
+            shapes.add(LEFT_BORDER[direction.get2DDataValue()]);
+            shapes.add(RIGHT_BORDER[direction.get2DDataValue()]);
+            shapes.add(BOTTOM_BORDER[direction.get2DDataValue()]);
+            shapes.add(BACK[direction.get2DDataValue()]);
+
+            builder.put(state, VoxelShapeHelper.combineAll(shapes));
+        }
+        return builder.build();
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter reader, BlockPos pos, CollisionContext context) {
+        return SHAPES.get(state);
+    }
+
+    @Override
+    public VoxelShape getOcclusionShape(BlockState state, BlockGetter reader, BlockPos pos) {
+        return SHAPES.get(state);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(level.getBlockState(pos.above()).getBlock() instanceof LampBlock) {
+            level.setBlock(pos, state.setValue(POWERED, false), 2);
+        } else {
+            level.setBlock(pos, state.setValue(POWERED, !state.getValue(POWERED)), 2);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(POWERED);
+    }
+
+}

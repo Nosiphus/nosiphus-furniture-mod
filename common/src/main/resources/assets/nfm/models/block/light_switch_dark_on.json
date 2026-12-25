@@ -1,0 +1,9 @@
+{
+	"parent": "nfm:block/light_switch_on",
+    "__comment": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
+    "textures": {
+        "particle": "minecraft:block/gray_concrete",
+        "0": "minecraft:block/gray_concrete",
+        "1": "minecraft:block/light_gray_concrete"
+    }
+}

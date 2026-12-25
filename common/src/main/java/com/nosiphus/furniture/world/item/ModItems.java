@@ -606,6 +606,8 @@ public class ModItems {
     public static final Supplier<BlockItem> DISHWASHER_LIGHT = registerBlockItem("dishwasher_light", ModBlocks.DISHWASHER_LIGHT);
     public static final Supplier<BlockItem> DISHWASHER_DARK = registerBlockItem("dishwasher_dark", ModBlocks.DISHWASHER_DARK);
     public static final Supplier<BlockItem> FIRE_ALARM = registerBlockItem("fire_alarm", ModBlocks.FIRE_ALARM);
+    public static final Supplier<BlockItem> LIGHT_SWITCH_LIGHT = registerBlockItem("light_switch_light", ModBlocks.LIGHT_SWITCH_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_SWITCH_DARK = registerBlockItem("light_switch_dark", ModBlocks.LIGHT_SWITCH_DARK);
     public static final Supplier<BlockItem> LIQUID_CRYSTAL_DISPLAY_TELEVISION = registerBlockItem("liquid_crystal_display_television", ModBlocks.LIQUID_CRYSTAL_DISPLAY_TELEVISION);
     public static final Supplier<BlockItem> MICROWAVE_LIGHT = registerBlockItem("microwave_light", ModBlocks.MICROWAVE_LIGHT);
     public static final Supplier<BlockItem> MICROWAVE_DARK = registerBlockItem("microwave_dark", ModBlocks.MICROWAVE_DARK);

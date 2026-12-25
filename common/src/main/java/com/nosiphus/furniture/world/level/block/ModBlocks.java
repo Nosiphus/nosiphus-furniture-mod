@@ -1080,6 +1080,10 @@ public class ModBlocks {
             () -> new DishwasherBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
     public static final Supplier<Block> FIRE_ALARM = register("fire_alarm",
             () -> new FireAlarmBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));
+    public static final Supplier<Block> LIGHT_SWITCH_LIGHT = register("light_switch_light",
+            () -> new SwitchBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));
+    public static final Supplier<Block> LIGHT_SWITCH_DARK = register("light_switch_dark",
+            () -> new SwitchBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
     public static final Supplier<Block> LIQUID_CRYSTAL_DISPLAY_TELEVISION = register("liquid_crystal_display_television",
             () -> new LiquidCrystalDisplayTelevisionBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE)));
     public static final Supplier<Block> MICROWAVE_LIGHT = register("microwave_light",
