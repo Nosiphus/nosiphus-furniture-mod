@@ -31,6 +31,10 @@
         "subtitle": "subtitle.nfm.bounce_inflatable_castle",
         "sounds": [ "nfm:block/inflatable_castle/bounce" ]
     },
+	"block.light_switch.flip": {
+        "subtitle": "subtitle.nfm.flipping_light_switch",
+        "sounds": [ "nfm:block/light_switch/flip" ]
+    },
 	"block.microwave.finish": {
         "subtitle": "subtitle.nfm.finish_microwave",
         "sounds": [ "nfm:block/microwave/finish" ]

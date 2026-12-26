@@ -131,6 +131,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.FIRE_ALARM.get()
             ).build(null));
 
+    public static final Supplier<BlockEntityType<LightSwitchBlockEntity>> LIGHT_SWITCH =
+            register("light_switch", () -> BlockEntityType.Builder.of(
+                    LightSwitchBlockEntity::new,
+                    ModBlocks.LIGHT_SWITCH_LIGHT.get(), ModBlocks.LIGHT_SWITCH_DARK.get()
+            ).build(null));
+
     public static final Supplier<BlockEntityType<LiquidCrystalDisplayTelevisionBlockEntity>> LIQUID_CRYSTAL_DISPLAY_TELEVISION =
             register("liquid_crystal_display_television", () -> BlockEntityType.Builder.of(
                     LiquidCrystalDisplayTelevisionBlockEntity::new,

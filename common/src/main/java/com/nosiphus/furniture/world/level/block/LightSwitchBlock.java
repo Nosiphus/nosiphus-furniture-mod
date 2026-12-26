@@ -4,6 +4,8 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.mrcrayfish.furniture.world.level.block.FurnitureHorizontalBlock;
 import com.mrcrayfish.furniture.world.phys.shapes.VoxelShapeHelper;
+import com.nosiphus.furniture.sounds.ModSoundEvents;
+import com.nosiphus.furniture.world.level.block.entity.LightSwitchBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -13,6 +15,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -21,10 +25,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LightSwitchBlock extends FurnitureHorizontalBlock {
+public class LightSwitchBlock extends FurnitureHorizontalBlock implements EntityBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
@@ -83,18 +88,35 @@ public class LightSwitchBlock extends FurnitureHorizontalBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(level.getBlockState(pos.above()).getBlock() instanceof LampBlock) {
-            level.setBlock(pos, state.setValue(POWERED, false), 2);
-        } else {
-            level.setBlock(pos, state.setValue(POWERED, !state.getValue(POWERED)), 2);
+        if (!level.isClientSide()) {
+            boolean powered;
+            if (level.getBlockState(pos.above()).getBlock() instanceof LightSwitchBlock) {
+                powered = false;
+            } else {
+                powered = !state.getValue(POWERED);
+            }
+
+            BlockState newState = state.setValue(POWERED, powered);
+            level.setBlock(pos, newState, Block.UPDATE_CLIENTS);
+
+            if (level.getBlockEntity(pos) instanceof LightSwitchBlockEntity blockEntity) {
+                blockEntity.playSwitchSound(newState, ModSoundEvents.BLOCK_LIGHT_SWITCH_FLIP.get());
+            }
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(POWERED);
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new LightSwitchBlockEntity(pos, state);
     }
 
 }

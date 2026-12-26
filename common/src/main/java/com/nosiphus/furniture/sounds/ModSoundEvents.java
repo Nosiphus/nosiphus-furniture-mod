@@ -26,6 +26,7 @@ public class ModSoundEvents {
     public static final Supplier<SoundEvent> BLOCK_ELECTRIC_FENCE_ZAP = register("block.electric_fence.zap");
     public static final Supplier<SoundEvent> BLOCK_FIRE_ALARM_BEEP = register("block.fire_alarm.beep");
     public static final Supplier<SoundEvent> BLOCK_INFLATABLE_CASTLE_BOUNCE = register("block.inflatable_castle.bounce");
+    public static final Supplier<SoundEvent> BLOCK_LIGHT_SWITCH_FLIP = register("block.light_switch.flip");
     public static final Supplier<SoundEvent> BLOCK_MICROWAVE_FINISH = register("block.microwave.finish");
     public static final Supplier<SoundEvent> BLOCK_MICROWAVE_RUNNING = register("block.microwave.running");
     public static final Supplier<SoundEvent> BLOCK_SHOWER_RUNNING = register("block.shower.running");
