@@ -23,13 +23,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SwitchBlock extends FurnitureHorizontalBlock {
+public class LightSwitchBlock extends FurnitureHorizontalBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public final ImmutableMap<BlockState, VoxelShape> SHAPES;
 
-    public SwitchBlock(Properties properties) {
+    public LightSwitchBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH).setValue(POWERED, Boolean.FALSE));
         SHAPES = this.generateShapes(this.getStateDefinition().getPossibleStates());
