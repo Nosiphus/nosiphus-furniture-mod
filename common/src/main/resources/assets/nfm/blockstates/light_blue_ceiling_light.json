@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "lit=true": {
+            "model": "nfm:block/light_blue_ceiling_light_on"
+        },
+        "lit=false": {
+            "model": "nfm:block/light_blue_ceiling_light"
+        }
+    }
+}

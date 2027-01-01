@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    " S ",
+    " G "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:cobbled_deepslate"
+    },
+	"S": {
+      "item": "minecraft:stone"
+    },
+	"G": {
+      "item": "minecraft:light_gray_stained_glass"
+    }
+  },
+  "result": {
+    "item": "nfm:light_gray_ceiling_light"
+  }
+}

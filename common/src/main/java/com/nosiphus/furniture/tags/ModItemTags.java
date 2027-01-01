@@ -11,6 +11,7 @@ public class ModItemTags {
     public static final TagKey<Item> BAR_STOOLS = tag("bar_stools");
     public static final TagKey<Item> BEDS = tag("beds");
     public static final TagKey<Item> BIRD_BATHS = tag("bird_baths");
+    public static final TagKey<Item> CEILING_LIGHTS = tag("ceiling_lights");
     public static final TagKey<Item> CHOPPING_BOARDS = tag("chopping_boards");
     public static final TagKey<Item> CUPS = tag("cups");
     public static final TagKey<Item> CURTAINS = tag("curtains");

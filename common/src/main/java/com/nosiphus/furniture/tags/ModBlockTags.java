@@ -11,6 +11,7 @@ public class ModBlockTags {
     public static final TagKey<Block> BAR_STOOLS = tag("bar_stools");
     public static final TagKey<Block> BEDS = tag("beds");
     public static final TagKey<Block> BIRD_BATHS = tag("bird_baths");
+    public static final TagKey<Block> CEILING_LIGHTS = tag("ceiling_lights");
     public static final TagKey<Block> CHOPPING_BOARDS = tag("chopping_boards");
     public static final TagKey<Block> CUPS = tag("cups");
     public static final TagKey<Block> CURTAINS = tag("curtains");

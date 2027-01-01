@@ -1080,10 +1080,6 @@ public class ModBlocks {
             () -> new DishwasherBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
     public static final Supplier<Block> FIRE_ALARM = register("fire_alarm",
             () -> new FireAlarmBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));
-    public static final Supplier<Block> LIGHT_SWITCH_LIGHT = register("light_switch_light",
-            () -> new LightSwitchBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));
-    public static final Supplier<Block> LIGHT_SWITCH_DARK = register("light_switch_dark",
-            () -> new LightSwitchBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
     public static final Supplier<Block> LIQUID_CRYSTAL_DISPLAY_TELEVISION = register("liquid_crystal_display_television",
             () -> new LiquidCrystalDisplayTelevisionBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE)));
     public static final Supplier<Block> MICROWAVE_LIGHT = register("microwave_light",
@@ -1126,6 +1122,48 @@ public class ModBlocks {
             () -> new WashingMachineBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE).noOcclusion()));
     public static final Supplier<Block> WASHING_MACHINE_DARK = register("washing_machine_dark",
             () -> new WashingMachineBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
+
+    // Light Switches
+    public static final Supplier<Block> LIGHT_SWITCH_LIGHT = register("light_switch_light",
+            () -> new LightSwitchBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));
+    public static final Supplier<Block> LIGHT_SWITCH_DARK = register("light_switch_dark",
+            () -> new LightSwitchBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).noOcclusion()));
+
+    // Ceiling Lights
+    public static final Supplier<Block> WHITE_CEILING_LIGHT = register("white_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIGHT_GRAY_CEILING_LIGHT = register("light_gray_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.LIGHT_GRAY_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> GRAY_CEILING_LIGHT = register("gray_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BLACK_CEILING_LIGHT = register("black_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.BLACK_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BROWN_CEILING_LIGHT = register("brown_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> RED_CEILING_LIGHT = register("red_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.RED_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> ORANGE_CEILING_LIGHT = register("orange_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.ORANGE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BEIGE_CEILING_LIGHT = Services.PLATFORM.isModLoaded("yogmod") ? register("beige_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.YELLOW_CONCRETE).lightLevel(getLightValueLit(15)))) : null;
+    public static final Supplier<Block> YELLOW_CEILING_LIGHT = register("yellow_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.YELLOW_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIME_CEILING_LIGHT = register("lime_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.LIME_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> GREEN_CEILING_LIGHT = register("green_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.GREEN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> CYAN_CEILING_LIGHT = register("cyan_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.CYAN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIGHT_BLUE_CEILING_LIGHT = register("light_blue_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.LIGHT_BLUE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BLUE_CEILING_LIGHT = register("blue_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.BLUE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> PURPLE_CEILING_LIGHT = register("purple_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.PURPLE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> MAGENTA_CEILING_LIGHT = register("magenta_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.MAGENTA_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> PINK_CEILING_LIGHT = register("pink_ceiling_light",
+            () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.PINK_CONCRETE).lightLevel(getLightValueLit(15))));
 
     // Digital Clocks
     public static final Supplier<Block> WHITE_DIGITAL_CLOCK = register("white_digital_clock",

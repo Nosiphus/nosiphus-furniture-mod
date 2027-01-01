@@ -56,8 +56,6 @@
     { "id": "nfm:dishwasher_light", "required": false },
     { "id": "nfm:dishwasher_dark", "required": false },
 	{ "id": "nfm:fire_alarm", "required": false },
-	{ "id": "nfm:light_switch_light", "required": false },
-	{ "id": "nfm:light_switch_dark", "required": false },
 	{ "id": "nfm:liquid_crystal_display_television", "required": false },
     { "id": "nfm:microwave_light", "required": false },
     { "id": "nfm:microwave_dark", "required": false },
@@ -79,6 +77,9 @@
     { "id": "nfm:toilet_dark", "required": false },
     { "id": "nfm:washing_machine_light", "required": false },
     { "id": "nfm:washing_machine_dark", "required": false },
+	{ "id": "nfm:light_switch_light", "required": false },
+	{ "id": "nfm:light_switch_dark", "required": false },
+	{ "id": "#nfm:ceiling_lights", "required": false },
 	{ "id": "#nfm:digital_clocks", "required": false },
     { "id": "nfm:candle", "required": false },
 	{ "id": "nfm:electric_fence", "required": false }

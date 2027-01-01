@@ -1,0 +1,9 @@
+{
+    "parent": "nfm:block/ceiling_light",
+	"render_type": "translucent",
+    "textures": {
+        "1": "minecraft:block/cobbled_deepslate",
+        "2": "minecraft:block/stone",
+        "3": "minecraft:block/cyan_concrete"
+    }
+}

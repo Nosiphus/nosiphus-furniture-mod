@@ -14,6 +14,7 @@ import com.nosiphus.furniture.world.entity.ModEntityTypes;
 import com.nosiphus.furniture.world.inventory.ModMenuTypes;
 import com.nosiphus.furniture.world.item.CupItem;
 import com.nosiphus.furniture.world.item.ModCreativeModeTabsFabric;
+import com.nosiphus.furniture.world.level.block.CeilingLightBlock;
 import com.nosiphus.furniture.world.level.block.CupBlock;
 import com.nosiphus.furniture.world.level.block.ModBlocks;
 import com.nosiphus.furniture.world.level.block.OutdoorTableBlock;
@@ -114,6 +115,13 @@ public class NosiphusFurnitureModFabricClient implements ClientModInitializer {
 
         List<Block> translucentBlocks = new ArrayList<>();
         List<Block> cutoutMippedBlocks = new ArrayList<>();
+
+        // Ceiling Lights
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof CeilingLightBlock) {
+                translucentBlocks.add(block);
+            }
+        }
 
         // Cookie Jar
         addIfPresent(translucentBlocks, ModBlocks.COOKIE_JAR);

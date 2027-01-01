@@ -606,8 +606,6 @@ public class ModItems {
     public static final Supplier<BlockItem> DISHWASHER_LIGHT = registerBlockItem("dishwasher_light", ModBlocks.DISHWASHER_LIGHT);
     public static final Supplier<BlockItem> DISHWASHER_DARK = registerBlockItem("dishwasher_dark", ModBlocks.DISHWASHER_DARK);
     public static final Supplier<BlockItem> FIRE_ALARM = registerBlockItem("fire_alarm", ModBlocks.FIRE_ALARM);
-    public static final Supplier<BlockItem> LIGHT_SWITCH_LIGHT = registerBlockItem("light_switch_light", ModBlocks.LIGHT_SWITCH_LIGHT);
-    public static final Supplier<BlockItem> LIGHT_SWITCH_DARK = registerBlockItem("light_switch_dark", ModBlocks.LIGHT_SWITCH_DARK);
     public static final Supplier<BlockItem> LIQUID_CRYSTAL_DISPLAY_TELEVISION = registerBlockItem("liquid_crystal_display_television", ModBlocks.LIQUID_CRYSTAL_DISPLAY_TELEVISION);
     public static final Supplier<BlockItem> MICROWAVE_LIGHT = registerBlockItem("microwave_light", ModBlocks.MICROWAVE_LIGHT);
     public static final Supplier<BlockItem> MICROWAVE_DARK = registerBlockItem("microwave_dark", ModBlocks.MICROWAVE_DARK);
@@ -629,6 +627,29 @@ public class ModItems {
     public static final Supplier<BlockItem> TOILET_DARK = registerBlockItem("toilet_dark", ModBlocks.TOILET_DARK);
     public static final Supplier<BlockItem> WASHING_MACHINE_LIGHT = registerBlockItem("washing_machine_light", ModBlocks.WASHING_MACHINE_LIGHT);
     public static final Supplier<BlockItem> WASHING_MACHINE_DARK = registerBlockItem("washing_machine_dark", ModBlocks.WASHING_MACHINE_DARK);
+
+    // Light Switches
+    public static final Supplier<BlockItem> LIGHT_SWITCH_LIGHT = registerBlockItem("light_switch_light", ModBlocks.LIGHT_SWITCH_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_SWITCH_DARK = registerBlockItem("light_switch_dark", ModBlocks.LIGHT_SWITCH_DARK);
+
+    // Ceiling Lights
+    public static final Supplier<BlockItem> WHITE_CEILING_LIGHT = registerBlockItem("white_ceiling_light", ModBlocks.WHITE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_GRAY_CEILING_LIGHT = registerBlockItem("light_gray_ceiling_light", ModBlocks.LIGHT_GRAY_CEILING_LIGHT);
+    public static final Supplier<BlockItem> GRAY_CEILING_LIGHT = registerBlockItem("gray_ceiling_light", ModBlocks.GRAY_CEILING_LIGHT);
+    public static final Supplier<BlockItem> BLACK_CEILING_LIGHT = registerBlockItem("black_ceiling_light", ModBlocks.BLACK_CEILING_LIGHT);
+    public static final Supplier<BlockItem> BROWN_CEILING_LIGHT = registerBlockItem("brown_ceiling_light", ModBlocks.BROWN_CEILING_LIGHT);
+    public static final Supplier<BlockItem> RED_CEILING_LIGHT = registerBlockItem("red_ceiling_light", ModBlocks.RED_CEILING_LIGHT);
+    public static final Supplier<BlockItem> ORANGE_CEILING_LIGHT = registerBlockItem("orange_ceiling_light", ModBlocks.ORANGE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> BEIGE_CEILING_LIGHT = registerOptionalBlockItem("beige_ceiling_light", ModBlocks.BEIGE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> YELLOW_CEILING_LIGHT = registerBlockItem("yellow_ceiling_light", ModBlocks.YELLOW_CEILING_LIGHT);
+    public static final Supplier<BlockItem> LIME_CEILING_LIGHT = registerBlockItem("lime_ceiling_light", ModBlocks.LIME_CEILING_LIGHT);
+    public static final Supplier<BlockItem> GREEN_CEILING_LIGHT = registerBlockItem("green_ceiling_light", ModBlocks.GREEN_CEILING_LIGHT);
+    public static final Supplier<BlockItem> CYAN_CEILING_LIGHT = registerBlockItem("cyan_ceiling_light", ModBlocks.CYAN_CEILING_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_BLUE_CEILING_LIGHT = registerBlockItem("light_blue_ceiling_light", ModBlocks.LIGHT_BLUE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> BLUE_CEILING_LIGHT = registerBlockItem("blue_ceiling_light", ModBlocks.BLUE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> PURPLE_CEILING_LIGHT = registerBlockItem("purple_ceiling_light", ModBlocks.PURPLE_CEILING_LIGHT);
+    public static final Supplier<BlockItem> MAGENTA_CEILING_LIGHT = registerBlockItem("magenta_ceiling_light", ModBlocks.MAGENTA_CEILING_LIGHT);
+    public static final Supplier<BlockItem> PINK_CEILING_LIGHT = registerBlockItem("pink_ceiling_light", ModBlocks.PINK_CEILING_LIGHT);
 
     // Digital Clocks
     public static final Supplier<BlockItem> WHITE_DIGITAL_CLOCK = registerBlockItem("white_digital_clock", ModBlocks.WHITE_DIGITAL_CLOCK);

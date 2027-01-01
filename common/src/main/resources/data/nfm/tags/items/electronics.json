@@ -7,8 +7,6 @@
 	{ "id": "nfm:printer", "required": false },
     { "id": "#nfm:door_bells", "required": false },
 	{ "id": "nfm:fire_alarm", "required": false },
-	{ "id": "nfm:light_switch_light", "required": false },
-	{ "id": "nfm:light_switch_dark", "required": false },
 	{ "id": "nfm:stereo", "required": false },
 	{ "id": "nfm:toaster_light", "required": false },
     { "id": "nfm:toaster_dark", "required": false },
