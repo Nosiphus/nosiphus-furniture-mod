@@ -1,0 +1,10 @@
+{
+    "__comment": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
+	"parent": "nfm:block/modern_light",
+	"render_type": "translucent",
+    "textures": {
+        "particle": "minecraft:block/cobbled_deepslate",
+        "0": "minecraft:block/cobbled_deepslate",
+        "1": "minecraft:block/cyan_concrete"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "lit=true": {
+            "model": "nfm:block/lime_modern_light_on"
+        },
+        "lit=false": {
+            "model": "nfm:block/lime_modern_light"
+        }
+    }
+}

@@ -656,6 +656,25 @@ public class ModItems {
     public static final Supplier<BlockItem> MAGENTA_CEILING_LIGHT = registerBlockItem("magenta_ceiling_light", ModBlocks.MAGENTA_CEILING_LIGHT);
     public static final Supplier<BlockItem> PINK_CEILING_LIGHT = registerBlockItem("pink_ceiling_light", ModBlocks.PINK_CEILING_LIGHT);
 
+    // Modern Lights
+    public static final Supplier<BlockItem> WHITE_MODERN_LIGHT = registerBlockItem("white_modern_light", ModBlocks.WHITE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_GRAY_MODERN_LIGHT = registerBlockItem("light_gray_modern_light", ModBlocks.LIGHT_GRAY_MODERN_LIGHT);
+    public static final Supplier<BlockItem> GRAY_MODERN_LIGHT = registerBlockItem("gray_modern_light", ModBlocks.GRAY_MODERN_LIGHT);
+    public static final Supplier<BlockItem> BLACK_MODERN_LIGHT = registerBlockItem("black_modern_light", ModBlocks.BLACK_MODERN_LIGHT);
+    public static final Supplier<BlockItem> BROWN_MODERN_LIGHT = registerBlockItem("brown_modern_light", ModBlocks.BROWN_MODERN_LIGHT);
+    public static final Supplier<BlockItem> RED_MODERN_LIGHT = registerBlockItem("red_modern_light", ModBlocks.RED_MODERN_LIGHT);
+    public static final Supplier<BlockItem> ORANGE_MODERN_LIGHT = registerBlockItem("orange_modern_light", ModBlocks.ORANGE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> BEIGE_MODERN_LIGHT = registerOptionalBlockItem("beige_modern_light", ModBlocks.BEIGE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> YELLOW_MODERN_LIGHT = registerBlockItem("yellow_modern_light", ModBlocks.YELLOW_MODERN_LIGHT);
+    public static final Supplier<BlockItem> LIME_MODERN_LIGHT = registerBlockItem("lime_modern_light", ModBlocks.LIME_MODERN_LIGHT);
+    public static final Supplier<BlockItem> GREEN_MODERN_LIGHT = registerBlockItem("green_modern_light", ModBlocks.GREEN_MODERN_LIGHT);
+    public static final Supplier<BlockItem> CYAN_MODERN_LIGHT = registerBlockItem("cyan_modern_light", ModBlocks.CYAN_MODERN_LIGHT);
+    public static final Supplier<BlockItem> LIGHT_BLUE_MODERN_LIGHT = registerBlockItem("light_blue_modern_light", ModBlocks.LIGHT_BLUE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> BLUE_MODERN_LIGHT = registerBlockItem("blue_modern_light", ModBlocks.BLUE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> PURPLE_MODERN_LIGHT = registerBlockItem("purple_modern_light", ModBlocks.PURPLE_MODERN_LIGHT);
+    public static final Supplier<BlockItem> MAGENTA_MODERN_LIGHT = registerBlockItem("magenta_modern_light", ModBlocks.MAGENTA_MODERN_LIGHT);
+    public static final Supplier<BlockItem> PINK_MODERN_LIGHT = registerBlockItem("pink_modern_light", ModBlocks.PINK_MODERN_LIGHT);
+
     // Digital Clocks
     public static final Supplier<BlockItem> WHITE_DIGITAL_CLOCK = registerBlockItem("white_digital_clock", ModBlocks.WHITE_DIGITAL_CLOCK);
     public static final Supplier<BlockItem> LIGHT_GRAY_DIGITAL_CLOCK = registerBlockItem("light_gray_digital_clock", ModBlocks.LIGHT_GRAY_DIGITAL_CLOCK);

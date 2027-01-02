@@ -81,6 +81,7 @@
 	{ "id": "nfm:light_switch_dark", "required": false },
 	{ "id": "#nfm:ceiling_lights", "required": false },
 	{ "id": "#nfm:digital_clocks", "required": false },
+	{ "id": "#nfm:modern_lights", "required": false },
     { "id": "nfm:candle", "required": false },
 	{ "id": "nfm:electric_fence", "required": false }
   ]

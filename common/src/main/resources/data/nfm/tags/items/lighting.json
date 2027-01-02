@@ -3,6 +3,7 @@
   "values": [
     { "id": "#nfm:ceiling_lights", "required": false },
 	{ "id": "#nfm:lamps", "required": false },
+	{ "id": "#nfm:modern_lights", "required": false },
 	{ "id": "nfm:light_switch_light", "required": false },
 	{ "id": "nfm:light_switch_dark", "required": false },
 	{ "id": "nfm:christmas_tree", "required": false }

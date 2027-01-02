@@ -14,10 +14,7 @@ import com.nosiphus.furniture.world.entity.ModEntityTypes;
 import com.nosiphus.furniture.world.inventory.ModMenuTypes;
 import com.nosiphus.furniture.world.item.CupItem;
 import com.nosiphus.furniture.world.item.ModCreativeModeTabsFabric;
-import com.nosiphus.furniture.world.level.block.CeilingLightBlock;
-import com.nosiphus.furniture.world.level.block.CupBlock;
-import com.nosiphus.furniture.world.level.block.ModBlocks;
-import com.nosiphus.furniture.world.level.block.OutdoorTableBlock;
+import com.nosiphus.furniture.world.level.block.*;
 import com.nosiphus.furniture.world.level.block.entity.ModBlockEntityTypes;
 import com.nosiphus.furniture.world.level.fluid.ModFluids;
 import net.fabricmc.api.ClientModInitializer;
@@ -129,6 +126,13 @@ public class NosiphusFurnitureModFabricClient implements ClientModInitializer {
         // Cups
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block instanceof CupBlock) {
+                translucentBlocks.add(block);
+            }
+        }
+
+        // Modern Lights
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof ModernLightBlock) {
                 translucentBlocks.add(block);
             }
         }

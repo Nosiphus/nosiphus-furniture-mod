@@ -1165,6 +1165,42 @@ public class ModBlocks {
     public static final Supplier<Block> PINK_CEILING_LIGHT = register("pink_ceiling_light",
             () -> new CeilingLightBlock(BlockBehaviour.Properties.copy(Blocks.PINK_CONCRETE).lightLevel(getLightValueLit(15))));
 
+    // Modern Lights
+    public static final Supplier<Block> WHITE_MODERN_LIGHT = register("white_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIGHT_GRAY_MODERN_LIGHT = register("light_gray_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.LIGHT_GRAY_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> GRAY_MODERN_LIGHT = register("gray_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.GRAY_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BLACK_MODERN_LIGHT = register("black_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.BLACK_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BROWN_MODERN_LIGHT = register("brown_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> RED_MODERN_LIGHT = register("red_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.RED_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> ORANGE_MODERN_LIGHT = register("orange_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.ORANGE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BEIGE_MODERN_LIGHT = Services.PLATFORM.isModLoaded("yogmod") ? register("beige_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.YELLOW_CONCRETE).lightLevel(getLightValueLit(15)))) : null;
+    public static final Supplier<Block> YELLOW_MODERN_LIGHT = register("yellow_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.YELLOW_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIME_MODERN_LIGHT = register("lime_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.LIME_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> GREEN_MODERN_LIGHT = register("green_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.GREEN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> CYAN_MODERN_LIGHT = register("cyan_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.CYAN_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> LIGHT_BLUE_MODERN_LIGHT = register("light_blue_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.LIGHT_BLUE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> BLUE_MODERN_LIGHT = register("blue_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.BLUE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> PURPLE_MODERN_LIGHT = register("purple_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.PURPLE_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> MAGENTA_MODERN_LIGHT = register("magenta_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.MAGENTA_CONCRETE).lightLevel(getLightValueLit(15))));
+    public static final Supplier<Block> PINK_MODERN_LIGHT = register("pink_modern_light",
+            () -> new ModernLightBlock(BlockBehaviour.Properties.copy(Blocks.PINK_CONCRETE).lightLevel(getLightValueLit(15))));
+
     // Digital Clocks
     public static final Supplier<Block> WHITE_DIGITAL_CLOCK = register("white_digital_clock",
             () -> new DigitalClockBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_CONCRETE)));

@@ -29,6 +29,7 @@ public class ModBlockTags {
     public static final TagKey<Block> MODERN_KITCHEN_COUNTERS = tag("modern_kitchen_counters");
     public static final TagKey<Block> MODERN_KITCHEN_DRAWERS = tag("modern_kitchen_drawers");
     public static final TagKey<Block> MODERN_KITCHEN_SINKS = tag("modern_kitchen_sinks");
+    public static final TagKey<Block> MODERN_LIGHTS = tag("modern_lights");
     public static final TagKey<Block> MODERN_SOFAS = tag("modern_sofas");
     public static final TagKey<Block> MODERN_STAIRS = tag("modern_stairs");
     public static final TagKey<Block> MODERN_TABLES = tag("modern_tables");
