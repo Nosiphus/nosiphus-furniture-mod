@@ -7,6 +7,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 import static com.nosiphus.furniture.world.item.ModCreativeModeTabs.addToTab;
@@ -42,6 +43,10 @@ public class ModItems {
 
     private static Supplier<CupItem> registerOptionalCupItem(String name, Supplier<? extends Block> blockSupplier) {
         return registerOptional(name, "yogmod", () -> (CupItem) Services.PLATFORM.createCupItem(blockSupplier.get(), new Item.Properties()));
+    }
+
+    private static Supplier<LightSwitchItem> registerLightSwitchItem(String name, Supplier<? extends Block> blockSupplier) {
+        return register(name, () -> new LightSwitchItem(blockSupplier.get(), new Item.Properties()));
     }
 
     // Tables
@@ -629,8 +634,8 @@ public class ModItems {
     public static final Supplier<BlockItem> WASHING_MACHINE_DARK = registerBlockItem("washing_machine_dark", ModBlocks.WASHING_MACHINE_DARK);
 
     // Light Switches
-    public static final Supplier<BlockItem> LIGHT_SWITCH_LIGHT = registerBlockItem("light_switch_light", ModBlocks.LIGHT_SWITCH_LIGHT);
-    public static final Supplier<BlockItem> LIGHT_SWITCH_DARK = registerBlockItem("light_switch_dark", ModBlocks.LIGHT_SWITCH_DARK);
+    public static final Supplier<LightSwitchItem> LIGHT_SWITCH_LIGHT = registerLightSwitchItem("light_switch_light", ModBlocks.LIGHT_SWITCH_LIGHT);
+    public static final Supplier<LightSwitchItem> LIGHT_SWITCH_DARK = registerLightSwitchItem("light_switch_dark", ModBlocks.LIGHT_SWITCH_DARK);
 
     // Ceiling Lights
     public static final Supplier<BlockItem> WHITE_CEILING_LIGHT = registerBlockItem("white_ceiling_light", ModBlocks.WHITE_CEILING_LIGHT);

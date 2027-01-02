@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableMap;
 import com.mrcrayfish.furniture.world.level.block.FurnitureBlock;
 import com.mrcrayfish.furniture.world.level.block.FurnitureHorizontalBlock;
 import com.mrcrayfish.furniture.world.phys.shapes.VoxelShapeHelper;
+import com.nosiphus.furniture.world.item.LightSwitchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CeilingLightBlock extends FurnitureBlock {
+public class CeilingLightBlock extends LightSwitchControllableBlock {
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -76,6 +77,9 @@ public class CeilingLightBlock extends FurnitureBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (player.getItemInHand(hand).getItem() instanceof LightSwitchItem) {
+            return InteractionResult.PASS;
+        }
         if(state.getValue(LIT)) {
             level.setBlockAndUpdate(pos, state.setValue(LIT, false));
             level.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, 0.6F);

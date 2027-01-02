@@ -667,6 +667,13 @@
 	"item.nfm.toast": "Toast",
 	"item.nfm.veggie_juice_bucket": "Veggie Bucket",
 
+	"message.nfm.light_switch.linked": "Added a link from this switch to block at %s",
+	"message.nfm.light_switch.already_linked": "Block at %s is already connected to this switch.",
+	"message.nfm.light_switch.unlinked": "Removed a link from this switch to block at %s",
+	"message.nfm.light_switch.not_linked": "Block at %s is not linked to this switch.",
+	"message.nfm.light_switch.cleared": "Cleared all linked blocks from this switch.",
+	"message.nfm.light_switch.none_to_clear": "This switch is not linked to any blocks.",
+
 	"subtitle.nfm.blender_running": "Blender running",
 	"subtitle.nfm.close_bin": "Bin closing",
 	"subtitle.nfm.close_cabinet": "Cabinet closing",

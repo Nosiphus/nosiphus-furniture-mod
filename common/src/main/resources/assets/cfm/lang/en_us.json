@@ -577,6 +577,8 @@
     "gui.cfm.door_mat_message": "Set Door Mat Message",
 	
 	"item.cfm.spatula": "Spatula",
+
+    "message.cfm.mail_queue_full": "This player's mail queue is full. Try again later...",
 	
     "subtitle.cfm.open_cabinet": "Open Cabinet",
     "subtitle.cfm.close_cabinet": "Close Cabinet",
@@ -588,6 +590,4 @@
     "subtitle.cfm.diving_board.bounce": "Diving Board Bounce",
     "subtitle.cfm.open_fridge": "Open Fridge",
     "subtitle.cfm.close_fridge": "Close Fridge",
-	
-    "message.cfm.mail_queue_full": "This player's mail queue is full. Try again later..."
 }
